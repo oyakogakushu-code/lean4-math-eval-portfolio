@@ -1,6 +1,8 @@
 # Publishing and applying with this portfolio
 
-## 1. First: verify the code
+## 1. Verify the code
+
+The repository is public, and GitHub Actions run #7 passed at commit `90e07d3` on 2026-11-28. The following steps are retained for reproducing the build locally or publishing a fresh copy.
 
 Install Lean's `elan`, extract the ZIP, and run:
 
@@ -12,7 +14,7 @@ lake build
 
 Do not claim a verified build if errors remain. Solve errors, then commit the updated `lake-manifest.json`.
 
-## 2. Create a separate public GitHub repository
+## 2. Create a separate public GitHub repository (for a fresh copy)
 
 Use a separate repository named `lean4-math-eval-portfolio`. Do **not** copy files into an unrelated application repository.
 
@@ -41,6 +43,6 @@ The included `.github/workflows/lean.yml` triggers a CI build automatically. Ins
 
 ## 4. Application description (use only when accurate)
 
-> I have hands-on experience with Lean 4 mathematical formalization. My public portfolio covers algebraic proof certificates, affine and coordinate geometry, exact finite probability, and counterexample-driven evaluation of invalid proof claims. The repository includes formal theorem statements, reference proofs, version-pinned dependencies, and continuous-integration checks. The initial project draft was AI-assisted; I personally reviewed and validated the code using Lean before publication.
+> I have explored Lean 4 as a personal interest. My public AI-assisted portfolio contains 77 theorem declarations covering algebra, affine functions, coordinate geometry, exact finite probability, and counterexample-driven proof auditing. The library passed GitHub Actions using Lean 4 and Mathlib v4.35.0. I distinguish automated compilation from mathematical specification review and independent authorship.
 
-The final sentence must not be used until you have **personally reviewed and successfully built** the project. If you cannot truthfully make that statement, use a more limited description (e.g., "I am currently building and verifying a Lean 4 portfolio").
+Do not claim personal implementation, independent proof review, professional Lean experience, or a local build unless you have actually completed those activities. Explain your own contributions accurately during the interview.
