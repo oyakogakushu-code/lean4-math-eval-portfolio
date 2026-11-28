@@ -72,8 +72,8 @@ theorem shear_invariant (a b c : Point) (t : ℝ) :
   simp [doubleArea, shear] <;> ring
 
 /-- The area of a triangle based at the origin is a determinant. -/
-theorem origin_det (bx by cx cy : ℝ) :
-    doubleArea ⟨0, 0⟩ ⟨bx, by⟩ ⟨cx, cy⟩ = bx * cy - by * cx := by
+theorem origin_det (bx byCoord cx cy : ℝ) :
+    doubleArea ⟨0, 0⟩ ⟨bx, byCoord⟩ ⟨cx, cy⟩ = bx * cy - byCoord * cx := by
   simp [doubleArea]
 
 /-- A concrete coordinate-geometry instance, with orientation. -/
