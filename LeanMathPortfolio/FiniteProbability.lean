@@ -90,7 +90,6 @@ theorem all_sum_counts_total :
   rw [sum_two_card, sum_three_card, sum_four_card, sum_five_card,
       sum_six_card, sum_seven_card, sum_eight_card, sum_nine_card,
       sum_ten_card, sum_eleven_card, sum_twelve_card]
-  norm_num
 
 /-- Counts for other meaningful events used by the evaluation tasks. -/
 theorem doubles_card : doubles.card = 6 := by
