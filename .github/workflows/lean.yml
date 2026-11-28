@@ -10,8 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - name: Install Lean toolchain
+        uses: leanprover/lean-action@v1
         with:
-          use-github-cache: true
-          use-mathlib-cache: true
-          build: true
+          auto-config: false
+          build: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Resolve Lean dependencies
+        run: lake update
+      - name: Download Mathlib build cache
+        run: lake exe cache get
+      - name: Build all Lean modules
+        run: lake build
