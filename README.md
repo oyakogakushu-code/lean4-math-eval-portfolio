@@ -1,8 +1,12 @@
 # Lean 4 Mathematical Formalization & Proof Evaluation Portfolio
 
-> **Portfolio project — source release candidate**  
-> Mathematical specification, formal reasoning, proof certificates, and adversarial proof auditing.  
-> **Verification status:** written for Lean 4 + Mathlib `v4.35.0`; **local compiler execution has not yet been performed**. Upload to GitHub and wait for the green GitHub Actions workflow before claiming that the entire project is machine-checked.
+[![Lean 4 proof checks](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/workflows/lean.yml)
+
+**77 theorems · 5 mathematical modules · Lean 4 / Mathlib v4.35.0**
+
+**Verification:** GitHub Actions run #7 completed successfully on 2026-11-28 at [commit `90e07d3`](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/90e07d31a8f462ad25659fc4ee89c2114529deb6). The root library imports all five modules. The badge tracks subsequent CI runs. Local compilation by the repository owner is not claimed.
+
+[日本語版](docs/README_JA.md) · [Task catalog](docs/TASKS.md) · [Evaluation rubric](docs/EVALUATION_RUBRIC.md) · [Verification record](STATIC_REVIEW.md)
 
 ## Overview
 
@@ -24,7 +28,7 @@ The code addresses mathematical settings with clear educational applications: al
 | [`AffineFunctions.lean`](LeanMathPortfolio/AffineFunctions.lean) | Point-slope form, passing through a point, changes of slope, re-anchoring, interpolation | Universal symbolic identities, `ring` |
 | [`CoordinateGeometry.lean`](LeanMathPortfolio/CoordinateGeometry.lean) | Oriented double area, vertex order, degeneracy, translation invariance, shear invariance, uniform scaling | Determinant expansion, `ring` |
 | [`FiniteProbability.lean`](LeanMathPortfolio/FiniteProbability.lean) | Ordered two-dice outcomes; exact sum distribution; doubles, comparison, sixes and parity; rational probabilities | `Finset`, `Fin`, decidable finite arithmetic, exact rational normalization |
-| [`ProofAudits.lean`](LeanMathPortfolio/ProofAudits.lean) | Five mathematically false propositions, explicit refutations, and their corrected counterparts | Concrete counterexamples, additional hypotheses, disjunctive conclusions |
+| [`ProofAudits.lean`](LeanMathPortfolio/ProofAudits.lean) | Six mathematically false propositions, explicit refutations, and their corrected counterparts | Concrete counterexamples, additional hypotheses, disjunctive conclusions |
 
 Read [`docs/TASKS.md`](docs/TASKS.md) for a structured formalization benchmark and [`docs/EVALUATION_RUBRIC.md`](docs/EVALUATION_RUBRIC.md) for a proof-scoring protocol.
 
@@ -92,9 +96,9 @@ lake exe cache get
 lake build
 ```
 
-`lake update` resolves dependencies and generates `lake-manifest.json` on first setup. Commit that manifest once the first successful build is complete to lock transitive dependencies. The GitHub Actions workflow at `.github/workflows/lean.yml` performs the build and rejects admitted proofs (`sorry` / `admit`).
+`lake update` resolves dependencies and generates `lake-manifest.json` on first setup. Once the generated manifest is committed, use `lake exe cache get` and `lake build` without updating the lockfile unless intentionally upgrading dependencies. The CI workflow builds the library and includes a conservative source-token check for `sorry`, `admit`, and custom `axiom` declarations. This check is not a full axiom-dependency audit.
 
-If the build fails, treat the error as an issue to resolve—not as a reason to remove a theorem. CI should turn green **before** the repository is used as evidence of complete, machine-checked work.
+If a future build fails, treat the error as an issue to resolve—not as a reason to remove a theorem. Refer to the last successful commit and its CI result rather than assuming later changes have passed.
 
 ## Quality controls and boundaries
 
@@ -103,7 +107,7 @@ If the build fails, treat the error as an issue to resolve—not as a reason to 
 - Bad mathematical statements are **refuted**, not concealed or silently modified.
 - The code currently contains no intentional `sorry`/`admit` statements.
 - Do not claim performance benchmarks, third-party reviews, or contributions to mathlib without independent evidence.
-- Test status: static source review performed; **Lean kernel build not yet independently verified in the authoring environment**.
+- Verification status: the five-module library compiled in GitHub Actions at the successful commit linked above. Personal review, specification fidelity, and independent authoring are separate from compilation.
 
 ## Suggested portfolio walkthrough (5 minutes)
 
@@ -111,11 +115,11 @@ If the build fails, treat the error as an issue to resolve—not as a reason to 
 2. Show why `Geometry.translation_invariant` is universal, not just an example with specific coordinates.
 3. Explain the distinction between a 36-case *proof by exhaustive finite computation* and an unverified numerical simulation.
 4. Present `Audit.square_not_globally_monotone`, then its corrected version with an explicit hypothesis.
-5. Demonstrate the repository's reproducible `lake build` / GitHub Actions result once CI passes.
+5. Demonstrate the repository's reproducible `lake build` / GitHub Actions result using the recorded successful run.
 
 ## Development roadmap
 
-- [ ] Obtain a fully green Lean + Mathlib build in GitHub Actions.
+- [x] Obtain a fully green Lean + Mathlib build in GitHub Actions (run #7).
 - [ ] Review proof scripts locally in the Lean VS Code extension; remove any brittle automation.
 - [ ] Add a verified `lake-manifest.json` and first GitHub release tag.
 - [ ] Add advanced combinatorics (general `n`-sided dice) or geometry (formal angle and congruence).
