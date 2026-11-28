@@ -14,9 +14,9 @@
 
 形式化した数学的証明は、一般に**見た目が正しいだけでは不十分**です。Leanが定理の型と証明を検査できて初めて「機械検証済み」と表現できます。
 
-## 最重要：まだビルド未検証
+## ビルド検証結果
 
-作成環境にLean実行環境がないため、コードの構造や数学的な内容は確認していますが、`lake build` を実行した結果はまだありません。**GitHub Actionsが緑色になるまでは、採用応募に「検証済みのLeanプロジェクト」と記載しないでください。**
+2026年11月28日、GitHub Actionsの実行 #7 が成功しました。検証済みのコミットは [90e07d3](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/90e07d31a8f462ad25659fc4ee89c2114529deb6) です。5モジュール・77定理を含むライブラリのビルドが通りました。本人によるローカル実行や全証明の独立したレビューは未確認です。最新のCI結果は[Actions](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions)で確認できます。
 
 Lean 4とMathlibの組み合わせは `v4.35.0` に固定しています。Macのターミナルで以下を実行して確認できます。
 
@@ -40,4 +40,4 @@ lake build
 
 英語での説明例：
 
-> I am building a Lean 4 portfolio that formalizes algebra, coordinate geometry, finite probability, and common proof failures. The initial code was AI-assisted, and I am reviewing and validating each theorem with Lean before presenting the project as verified work.
+> This AI-assisted Lean 4 portfolio contains 77 theorem declarations across five modules, including algebra, coordinate geometry, finite probability, and proof auditing. The library has passed a GitHub Actions build with Lean 4 and Mathlib v4.35.0. Personal review and independent authorship are separate from CI verification.
