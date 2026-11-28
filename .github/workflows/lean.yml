@@ -2,18 +2,28 @@ name: Lean 4 proof checks
 
 on:
   push:
+    paths:
+      - '**/*.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean.yml'
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: lean-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install elan
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -22,8 +32,22 @@ jobs:
       - name: Resolve Lean dependencies
         run: |
           lean --version
-          lake update
+          if [ ! -f lake-manifest.json ]; then
+            lake update
+          fi
+          echo 'BEGIN_LAKE_MANIFEST'
+          cat lake-manifest.json
+          echo 'END_LAKE_MANIFEST'
       - name: Download Mathlib build cache
         run: lake exe cache get
+      - name: Check for admitted proofs and custom axioms
+        run: |
+          if git grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' -- '*.lean'; then
+            echo 'Proof-hole or axiom token found; inspect before accepting.'
+            exit 1
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then exit "$status"; fi
+          fi
       - name: Build all Lean modules
         run: lake build
