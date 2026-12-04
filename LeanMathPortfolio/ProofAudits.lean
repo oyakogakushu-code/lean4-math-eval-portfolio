@@ -37,6 +37,42 @@ theorem square_monotone_nonneg (x y : ℝ)
   have hy : 0 ≤ y := le_trans hx hxy
   nlinarith [mul_nonneg (sub_nonneg.mpr hxy) (add_nonneg hx hy)]
 
+/-!
+## Square monotonicity: specification checks
+
+The portfolio owner selected three checks: weaken the hypothesis, test zero
+as a boundary, and ask whether the real-order argument transfers to complex
+numbers. These checks were formalized with AI assistance after the interview.
+-/
+
+/-- Keeping only the nonnegativity of `y` is insufficient, even at `y = 0`. -/
+theorem square_monotone_right_nonneg_false :
+    ¬ (∀ x y : ℝ, 0 ≤ y → x ≤ y → x ^ 2 ≤ y ^ 2) := by
+  intro h
+  have hbad : (-1 : ℝ) ^ 2 ≤ (0 : ℝ) ^ 2 :=
+    h (-1) 0 (by norm_num) (by norm_num)
+  norm_num at hbad
+
+/-- A zero lower endpoint is allowed by the corrected theorem. -/
+theorem square_monotone_zero_left (y : ℝ) (hy : 0 ≤ y) :
+    (0 : ℝ) ^ 2 ≤ y ^ 2 :=
+  square_monotone_nonneg 0 y le_rfl hy
+
+/-- At the zero upper endpoint, the corrected hypotheses force equality. -/
+theorem square_monotone_zero_right (x : ℝ) (hx : 0 ≤ x) (hxy : x ≤ 0) :
+    x = 0 ∧ x ^ 2 = (0 : ℝ) ^ 2 := by
+  have hx0 : x = 0 := le_antisymm hxy hx
+  exact ⟨hx0, congrArg (fun t : ℝ => t ^ 2) hx0⟩
+
+/-- No nonnegativity predicate on the complex numbers can make every square
+nonnegative while excluding `-1`: the square of the imaginary unit is `-1`. -/
+theorem complex_square_sign_obstruction (nonneg : ℂ → Prop)
+    (hSquare : ∀ z : ℂ, nonneg (z ^ 2))
+    (hNegOne : ¬ nonneg (-1 : ℂ)) : False := by
+  have hI := hSquare Complex.I
+  rw [Complex.I_sq] at hI
+  exact hNegOne hI
+
 /-- False claim: `ab = 0` implies `a = 0` alone. -/
 def ClaimZeroProductLeftOnly : Prop :=
   ∀ a b : ℝ, a * b = 0 → a = 0
