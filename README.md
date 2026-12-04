@@ -2,7 +2,7 @@
 
 [![Lean 4 proof checks](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/workflows/lean.yml)
 
-**77 theorems · 5 mathematical modules · Lean 4 / Mathlib v4.35.0**
+**5 mathematical modules · Lean 4 / Mathlib v4.35.0**
 
 **Verification:** GitHub Actions run #7 completed successfully on 2026-11-28 at [commit `90e07d3`](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/90e07d31a8f462ad25659fc4ee89c2114529deb6). The root library imports all five modules. The badge tracks subsequent CI runs. Local compilation by the repository owner is not claimed.
 
@@ -80,6 +80,8 @@ An AI might assert the invalid statement
 \]
 
 The formal audit provides the counterexample `x=-2`, `y=1`, then proves a corrected version with the additional condition `0 ≤ x`.
+
+The [specification checks](LeanMathPortfolio/ProofAudits.lean#L40) test the weaker right-side nonnegativity hypothesis, both zero endpoints, and the obstruction to extending the square-sign argument to complex numbers. The portfolio owner selected the checks; the Lean code was written with AI assistance.
 
 ## Build and reproducibility
 
