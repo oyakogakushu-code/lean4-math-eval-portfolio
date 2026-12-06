@@ -34,8 +34,7 @@ theorem square_not_globally_monotone : ¬ ClaimSquareMonotone := by
 /-- A corrected square-monotonicity result with a nonnegativity condition. -/
 theorem square_monotone_nonneg (x y : ℝ)
     (hx : 0 ≤ x) (hxy : x ≤ y) : x ^ 2 ≤ y ^ 2 := by
-  have hy : 0 ≤ y := le_trans hx hxy
-  nlinarith [mul_nonneg (sub_nonneg.mpr hxy) (add_nonneg hx hy)]
+  exact pow_le_pow_left₀ hx hxy 2
 
 /-!
 ## Square monotonicity: specification checks
