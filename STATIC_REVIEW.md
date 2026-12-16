@@ -39,14 +39,14 @@ The [task catalog](docs/TASKS.md) selects 28 task groups, some of which define o
 - Source inspection found no proof-hole or custom axiom declarations in those files.
 - The workflow runs a conservative source-token check. It is not a complete transitive axiom audit; imported standard axioms and computation mechanisms require separate review.
 - Lean and Mathlib are specified as v4.35.0.
-- No committed `lake-manifest.json` is present at the reviewed main revision. Exact transitive dependency locking remains incomplete.
+- Historical main revision `247f48c` did not contain a lockfile. This branch adds `lake-manifest.json` from the exact generated JSON printed by the successful #12 build job (ID 145112086661). All nine Git revisions are pinned; historical success is not evidence that the new branch passed.
 - The finite probability model explicitly assumes a uniform distribution on the 36 ordered outcomes; counting does not establish that physical dice are fair.
 - The signed-area code defines an algebraic determinant. It does not independently derive Euclidean area axioms or encode angles and congruence.
 - The rubric and calibration examples are proposed review materials, not measured evaluator performance.
 
 ## Before a release or submission
 
-1. Generate and commit the actual Lake dependency manifest in a build-capable environment; do not fabricate it.
+1. Verify the recovered dependency manifest and the separate research fixtures on the final revision.
 2. Run CI for the exact final revision and link the successful run.
 3. Complete personal mathematical review and an independent specification review.
 4. Freeze a release and record its commit and dependency versions.

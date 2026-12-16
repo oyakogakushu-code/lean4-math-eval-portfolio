@@ -60,11 +60,17 @@ An unexecuted compilation check is NOT RUN and leads to Unable to verify. A know
 
 No candidate-model experiments have been run for this note. A future study must disclose model/version, prompts, tools, attempts, resource limits, data access and raw decisions. Because reference solutions are public, this collection must not be advertised as an unseen evaluation set.
 
+### From examples to a researchable question
+
+Can a specification review catch false accepts among proofs that compile as written, without rejecting correct reformulations? The [controlled examples and pilot protocol](../research/PROTOCOL.md) fix the comparison, error categories, denominator and reviewer adjudication before collecting model answers. An added lower bound of 1 excludes x = 0, y = 1 even though the narrowed theorem is true. Another candidate uses contradictory premises, while a positive control changes only the order of hypotheses.
+
+[MiniF2F](https://arxiv.org/abs/2109.00110) benchmarks formal theorem proving, [ProofNet](https://arxiv.org/abs/2302.12433) includes undergraduate autoformalization, and [ProofNetVerif / ProofNet# / RLM25](https://aclanthology.org/2025.emnlp-main.907/) directly addresses evaluation of formal-statement equivalence. Our proposed use is narrower: explain educationally meaningful changes to assumptions and models using small, auditable counterexamples. No performance gain or priority claim follows from these fixtures.
+
 ## 5. Reproducibility and trusted assumptions
 
 Main revision [247f48c](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/247f48c8676eb01f9d6d5df2c3ee0ea3ce4c58ec) passed [Actions run #12](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) on 2026-12-04 UTC. Lean and Mathlib are specified at v4.35.0. The root imports all five modules.
 
-A committed dependency manifest is still missing at that revision. The token-based CI check for proof holes and custom axioms is conservative, not a transitive axiom audit. Successful compilation does not establish informal specification fidelity, independent authorship or universal reliability of an external system. See the [verification record](../STATIC_REVIEW.md).
+Historical main did not include a committed manifest. This update commits the exact manifest printed by that successful job; the lockfile and fixtures must pass CI on the new revision. The token-based CI check for proof holes and custom axioms is conservative, not a transitive axiom audit. Successful compilation does not establish informal specification fidelity, independent authorship or universal reliability of an external system. See the [verification record](../STATIC_REVIEW.md).
 
 ## 6. Human and AI roles
 

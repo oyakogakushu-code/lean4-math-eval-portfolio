@@ -4,7 +4,7 @@
 
 The public repository contains five modules and 81 named theorem declarations at main revision 247f48c. [Actions run #12](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) passed for that exact revision on 2026-12-04 UTC. See the [verification record](../STATIC_REVIEW.md) for counts, branch distinctions and limitations.
 
-Use the existing repository URL in applications. Creating another copy is unnecessary.
+Use a permalink to the reviewed commit when citing delivered work. Do not cite review-branch material as already merged to main.
 
 ## Application wording
 
@@ -14,21 +14,21 @@ Do not describe 81 declarations as 81 independent discoveries or experiments. Do
 
 ## Before a release
 
-1. Generate a real `lake-manifest.json`, commit it and build the exact revision.
+1. Build the exact revision with the recovered, committed `lake-manifest.json`.
 2. Review theorem statements and intended tasks, including domains, sign conventions and model assumptions.
 3. Personally explain selected proofs and counterexamples; record the work actually done.
 4. Obtain an independent specification review.
 5. Freeze a release with commit, build link and dependency versions.
 
-For the current manifest-free setup, reproduction starts with:
+With the committed manifest, reproduce with:
 
 ```bash
-lake update
 lake exe cache get
 lake build
+lake env lean research/StatementFidelity.lean
 ```
 
-After a verified manifest is committed, use cache retrieval and build without updating dependencies unless an upgrade is intentional.
+Avoid updating dependencies unless an upgrade is intentional. Check CI for the exact revision being cited.
 
 ## Publication positioning
 

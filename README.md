@@ -6,7 +6,7 @@
 
 **Verification:** main commit [`247f48c`](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/247f48c8676eb01f9d6d5df2c3ee0ea3ce4c58ec) passed [GitHub Actions run #12](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) on 2026-12-04 (UTC). This revision contains 81 named theorem declarations in five modules; this is not a count of independent research results or evaluation tasks. The root library imports all five modules. Local compilation by the repository owner is not claimed. Later code changes require their own successful build.
 
-[日本語版](docs/README_JA.md) · [Task catalog](docs/TASKS.md) · [Evaluation rubric](docs/EVALUATION_RUBRIC.md) · [Verification record](STATIC_REVIEW.md) · [Calibration cases](docs/CALIBRATION_CASES.md) · [Technical note draft](docs/TECHNICAL_NOTE.md)
+[日本語版](docs/README_JA.md) · [Task catalog](docs/TASKS.md) · [Evaluation rubric](docs/EVALUATION_RUBRIC.md) · [Verification record](STATIC_REVIEW.md) · [Calibration cases](docs/CALIBRATION_CASES.md) · [Technical note draft](docs/TECHNICAL_NOTE.md) · [Research protocol and worked examples](research/PROTOCOL.md)
 
 ## Overview
 
@@ -21,6 +21,12 @@ The code addresses mathematical settings with clear educational applications: al
 **Scope:** The mathematics here is established elementary mathematics. The contribution is the AI-assisted educational formalization and review design, not a claim of new mathematical discoveries. No model comparison, pass rate, inter-rater agreement, or learning-outcome experiment has been conducted as part of this documentation review.
 
 **Important:** This is a portfolio *prototype*, not evidence of a mathlib contribution or an external research publication. The project was drafted with AI assistance; its owner should review, understand, test and revise every result before using it in a job application. It should not be presented as independently authored prior work.
+
+## Featured demonstration: a valid proof can answer the wrong question
+
+For nonnegative real numbers with x ≤ y, the requested result is x² ≤ y². A candidate can instead prove it only for x ≥ 1, or add contradictory assumptions and prove it vacuously. Neither answers the stated task. At x = 0, y = 1, the original task applies and the narrower candidate does not. Reordering equivalent hypotheses, in contrast, is acceptable. Compare the [controlled Lean examples](research/StatementFidelity.lean) and the [proposed blinded pilot](research/PROTOCOL.md).
+
+The original five modules are unchanged. The separate demonstration calibrates reviewer judgments; it does not establish model performance. The owner-selected square-monotonicity checks are recorded in [ProofAudits](LeanMathPortfolio/ProofAudits.lean); proof drafting and documentation used AI assistance.
 
 ## Project map
 
@@ -95,12 +101,12 @@ The versions are intentionally pinned together:
 Install [elan](https://github.com/leanprover/elan), then run the following from the repository root:
 
 ```bash
-lake update
 lake exe cache get
 lake build
+lake env lean research/StatementFidelity.lean
 ```
 
-`lake update` resolves dependencies and generates `lake-manifest.json` on first setup. Once the generated manifest is committed, use `lake exe cache get` and `lake build` without updating the lockfile unless intentionally upgrading dependencies. The CI workflow builds the library and includes a conservative source-token check for `sorry`, `admit`, and custom `axiom` declarations. This check is not a full axiom-dependency audit.
+The committed `lake-manifest.json` was recovered from the generated manifest in [successful main run #12](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) and locks nine dependencies to full Git revisions. Do not run `lake update` for ordinary reproduction; use it only for an intentional dependency upgrade. Check the CI run for the exact revision being assessed. The CI workflow builds the library and includes a conservative source-token check for `sorry`, `admit`, and custom `axiom` declarations. This check is not a full axiom-dependency audit.
 
 If a future build fails, treat the error as an issue to resolve—not as a reason to remove a theorem. Refer to the last successful commit and its CI result rather than assuming later changes have passed.
 
@@ -125,7 +131,8 @@ If a future build fails, treat the error as an issue to resolve—not as a reaso
 
 - [x] Obtain a fully green Lean + Mathlib build in GitHub Actions (main run #12).
 - [ ] Review proof scripts locally in the Lean VS Code extension; remove any brittle automation.
-- [ ] Add a verified `lake-manifest.json` and first GitHub release tag.
+- [x] Recover and commit the dependency manifest from recorded CI output.
+- [ ] Verify the locked revision and publish a release tag after review.
 - [ ] Add advanced combinatorics (general `n`-sided dice) or geometry (formal angle and congruence).
 - [ ] Submit an independently reviewed mathlib pull request if an appropriate contribution is identified.
 
