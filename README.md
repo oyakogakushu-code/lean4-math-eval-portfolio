@@ -2,11 +2,11 @@
 
 [![Lean 4 proof checks](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/workflows/lean.yml)
 
-**5 mathematical modules · Lean 4 / Mathlib v4.35.0**
+**5 mathematical modules · 81 theorem declarations · Lean 4 / Mathlib v4.35.0**
 
-**Verification:** GitHub Actions run #7 completed successfully on 2026-11-28 at [commit `90e07d3`](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/90e07d31a8f462ad25659fc4ee89c2114529deb6). The root library imports all five modules. The badge tracks subsequent CI runs. Local compilation by the repository owner is not claimed.
+**Verification:** main commit [`247f48c`](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/247f48c8676eb01f9d6d5df2c3ee0ea3ce4c58ec) passed [GitHub Actions run #12](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) on 2026-12-04 (UTC). This revision contains 81 named theorem declarations in five modules; this is not a count of independent research results or evaluation tasks. The root library imports all five modules. Local compilation by the repository owner is not claimed. Later code changes require their own successful build.
 
-[日本語版](docs/README_JA.md) · [Task catalog](docs/TASKS.md) · [Evaluation rubric](docs/EVALUATION_RUBRIC.md) · [Verification record](STATIC_REVIEW.md)
+[日本語版](docs/README_JA.md) · [Task catalog](docs/TASKS.md) · [Evaluation rubric](docs/EVALUATION_RUBRIC.md) · [Verification record](STATIC_REVIEW.md) · [Calibration cases](docs/CALIBRATION_CASES.md) · [Technical note draft](docs/TECHNICAL_NOTE.md)
 
 ## Overview
 
@@ -17,6 +17,8 @@ This repository demonstrates three complementary skills relevant to mathematical
 3. **Adversarial evaluation** — detecting invalid universal claims, producing concrete counterexamples, and expressing corrected theorems.
 
 The code addresses mathematical settings with clear educational applications: algebra, affine functions, coordinate geometry, and finite probability. A separate proof-audit collection targets common failure modes of AI-generated mathematical reasoning.
+
+**Scope:** The mathematics here is established elementary mathematics. The contribution is the AI-assisted educational formalization and review design, not a claim of new mathematical discoveries. No model comparison, pass rate, inter-rater agreement, or learning-outcome experiment has been conducted as part of this documentation review.
 
 **Important:** This is a portfolio *prototype*, not evidence of a mathlib contribution or an external research publication. The project was drafted with AI assistance; its owner should review, understand, test and revise every result before using it in a job application. It should not be presented as independently authored prior work.
 
@@ -30,7 +32,7 @@ The code addresses mathematical settings with clear educational applications: al
 | [`FiniteProbability.lean`](LeanMathPortfolio/FiniteProbability.lean) | Ordered two-dice outcomes; exact sum distribution; doubles, comparison, sixes and parity; rational probabilities | `Finset`, `Fin`, decidable finite arithmetic, exact rational normalization |
 | [`ProofAudits.lean`](LeanMathPortfolio/ProofAudits.lean) | Six mathematically false propositions, explicit refutations, and their corrected counterparts | Concrete counterexamples, additional hypotheses, disjunctive conclusions |
 
-Read [`docs/TASKS.md`](docs/TASKS.md) for a structured formalization benchmark and [`docs/EVALUATION_RUBRIC.md`](docs/EVALUATION_RUBRIC.md) for a proof-scoring protocol.
+Read [`docs/TASKS.md`](docs/TASKS.md) for a small, public reference task collection and [`docs/EVALUATION_RUBRIC.md`](docs/EVALUATION_RUBRIC.md) for a proof-scoring protocol.
 
 ## Highlighted mathematics
 
@@ -121,7 +123,7 @@ If a future build fails, treat the error as an issue to resolve—not as a reaso
 
 ## Development roadmap
 
-- [x] Obtain a fully green Lean + Mathlib build in GitHub Actions (run #7).
+- [x] Obtain a fully green Lean + Mathlib build in GitHub Actions (main run #12).
 - [ ] Review proof scripts locally in the Lean VS Code extension; remove any brittle automation.
 - [ ] Add a verified `lake-manifest.json` and first GitHub release tag.
 - [ ] Add advanced combinatorics (general `n`-sided dice) or geometry (formal angle and congruence).

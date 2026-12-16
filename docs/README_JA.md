@@ -1,43 +1,36 @@
 # Lean 4 数学形式化・証明評価ポートフォリオ
 
-このプロジェクトは、数学の問題をLean 4で厳密な命題として定義し、参考証明を作り、AI生成の数学的主張に対して反例や修正命題を提示するための作品集です。
+既知の数学を明示的な命題として形式化し、参考証明・反例・修正命題と評価基準を整理した、AI支援による教育用作品集です。新定理の発見や、モデル評価実験の成果を主張するものではありません。
 
-## 内容
+## 内容と定理数
 
-| モジュール | 主なテーマ |
-| --- | --- |
-| `Algebra.lean` | 展開・因数分解・平方完成・不等式・Cauchy–Schwarz |
-| `AffineFunctions.lean` | 1次関数の点傾き表示、通過点、補間、座標の変換 |
-| `CoordinateGeometry.lean` | 三角形の符号付き2倍面積、平行移動・せん断・拡大縮小 |
-| `FiniteProbability.lean` | サイコロ2個の36通り、和の分布、正確な確率 |
-| `ProofAudits.lean` | 間違った数学的主張の反例と、条件を補った正しい命題 |
+| モジュール | 主なテーマ | 名前付き定理宣言数 |
+| --- | --- | ---: |
+| Algebra | 展開・因数分解・平方完成・不等式 | 19 |
+| AffineFunctions | 点傾き表示・通過点・補間 | 12 |
+| CoordinateGeometry | 符号付き2倍面積と座標変換 | 11 |
+| FiniteProbability | サイコロ2個の36通りと有理数での確率 | 23 |
+| ProofAudits | 誤った主張の反例・修正・境界条件 | 16 |
+| 合計 | 5モジュール | 81 |
 
-形式化した数学的証明は、一般に**見た目が正しいだけでは不十分**です。Leanが定理の型と証明を検査できて初めて「機械検証済み」と表現できます。
+mainのコミット `247f48c` を数えた値です。例・逆方向・補助的な定理も含み、81件の新発見を意味しません。[課題一覧](TASKS.md)は28課題群で、定義課題や複数定理にまたがる課題も含みます。
 
-## ビルド検証結果
+## 検証済みの範囲
 
-2026年11月28日、GitHub Actionsの実行 #7 が成功しました。検証済みのコミットは [90e07d3](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/90e07d31a8f462ad25659fc4ee89c2114529deb6) です。5モジュール・77定理を含むライブラリのビルドが通りました。本人によるローカル実行や全証明の独立したレビューは未確認です。最新のCI結果は[Actions](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions)で確認できます。
+[GitHub Actions実行 #12](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) は、2026年12月4日（UTC）、mainの [247f48c](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/247f48c8676eb01f9d6d5df2c3ee0ea3ce4c58ec) で成功しました。Lean・Mathlibはv4.35.0です。別ブランチのPR #2の成功とは区別します。
 
-Lean 4とMathlibの組み合わせは `v4.35.0` に固定しています。Macのターミナルで以下を実行して確認できます。
+コンパイルは「記述された命題の証明」を検査します。問題文との一致、本人の理解、独立した執筆、新規性までは保証しません。本人によるローカルビルド・全証明の独立レビューは未確認です。依存関係のmanifest固定も未完了です。[検証記録](../STATIC_REVIEW.md)に根拠と未完了事項をまとめています。
 
-```bash
-lake update
-lake exe cache get
-lake build
-```
+## 評価例
 
-## GitHub公開までの手順
+- 二乗が大小関係を保存するという一般化には、x=-2、y=1で反例を提示する。
+- 修正命題は、元の誤命題とは別に評価する。
+- 符号付き面積と通常の面積を混同しない。
+- 確率は公平で独立なサイコロというモデルの下で数える。
+- コンパイル未実施は「未確認」とし、誤答と断定しない。
 
-1. ZIPを解凍する。
-2. `docs/PUBLISHING.md` に沿って、他のアプリのリポジトリとは別に新しい公開リポジトリを作る。
-3. コードをGitHubにアップロードする。
-4. 「Actions」のビルド結果が成功か確認する。失敗したら修正して再実行する。
-5. コードの意図を自分で説明できる状態にし、本人が実施した修正や追加の証明をコミットする。
+[評価基準](EVALUATION_RUBRIC.md)と[8件の判断練習例](CALIBRATION_CASES.md)を用意しています。練習例はAI支援で作った架空の候補回答であり、実際のモデル成績や評価者一致率は測定していません。
 
-## 応募実績としての書き方
+## 応募・掲載に向けて
 
-作品の目的は、自分の**数学的な理解と形式化・検証の能力を具体的に示すこと**です。AIの支援を受けて作成した原案を、自分が独立して開発した過去の実績として装うべきではありません。公開前に各証明を確認し、少なくとも数件は自力で修正・発展させると面接でも説明しやすくなります。
-
-英語での説明例：
-
-> This AI-assisted Lean 4 portfolio contains 77 theorem declarations across five modules, including algebra, coordinate geometry, finite probability, and proof auditing. The library has passed a GitHub Actions build with Lean 4 and Mathlib v4.35.0. Personal review and independent authorship are separate from CI verification.
+[応募用の説明と公開準備](PUBLISHING.md)に沿い、本人が説明できる証明と実際に行った貢献を示します。[技術ノート草稿](TECHNICAL_NOTE.md)は教育用形式化と評価手順を説明する文書です。未投稿・未査読であり、関連研究の調査、独立レビュー、最終版の依存関係固定とビルドが必要です。外部掲載の適格性・採択は未確認です。

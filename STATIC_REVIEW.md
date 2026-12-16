@@ -1,35 +1,53 @@
-# Verification record (2026-11-28)
+# Verification record
 
-## Initial static review
+## Evidence checked on 2026-12-17
 
-The initial AI-assisted draft contained six Lean source files (the root and five modules), with 77 theorem declarations. Static inspection alone did not establish that the proofs compiled.
+The source and GitHub Actions metadata were reviewed with AI assistance. No local Lean build, independent human review, or new model experiment is claimed by this review.
 
-## Successful machine build
+| Revision | Evidence | Scope |
+| --- | --- | --- |
+| [90e07d3](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/90e07d31a8f462ad25659fc4ee89c2114529deb6) | Initial successful run #7, 2026-11-28 | Historical five-module build; originally 77 named theorems |
+| [247f48c](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/247f48c8676eb01f9d6d5df2c3ee0ea3ce4c58ec) | [main run #12, success, 2026-12-04 UTC](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) | Five modules, 81 named theorems; includes four square-specification checks |
+| [7299822](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/72998222f320240bea28b81822a10d8bca342456) | [PR run #14, success, 2026-12-06 UTC](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47587602403) | Separate branch for PR #2; not evidence that the refactor is on main |
 
-- GitHub Actions workflow: Lean 4 proof checks, run #7
-- Verified commit: [90e07d3](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/commit/90e07d31a8f462ad25659fc4ee89c2114529deb6)
-- Branch: main
-- Result: **Success** (1 minute 54 seconds)
-- Lean and Mathlib: v4.35.0
-- The root library imports all five mathematical modules.
-- The 77 theorem declarations remain present; source inspection found no `sorry`, `admit`, or custom `axiom` tokens in the Lean files.
+Successful compilation checks proofs of the propositions actually encoded, subject to the imported environment. It does not establish that a proposition expresses the intended informal task, that a method is novel, or that a person authored or reviewed it independently.
 
-## Repairs leading to the successful build
+## Recount at main revision 247f48c
 
-1. Install elan and resolve Lake dependencies before compilation.
-2. Place root-module imports before module documentation.
-3. Rename the reserved coordinate identifier `by` to `byCoord`.
-4. Remove an extra tactic after the finite-probability goal was closed.
+| Source module | Named theorem declarations |
+| --- | ---: |
+| Algebra | 19 |
+| AffineFunctions | 12 |
+| CoordinateGeometry | 11 |
+| FiniteProbability | 23 |
+| ProofAudits | 16 |
+| Total | 81 |
 
-The mathematical theorem statements were preserved (apart from the bound-variable rename).
+Counting rule: source lines beginning with `theorem ` in the five module files. Definitions, structures, comments and root imports are excluded. Named wrappers, examples, converse directions and boundary checks are included; the count is not a measure of mathematical novelty or benchmark size.
 
-## Remaining checks
+To reproduce the count:
 
-- Confirm subsequent CI runs after workflow changes.
-- Commit the actual Lake-generated dependency manifest.
-- Review the mathematical specification and proof scripts personally.
-- Tag a release after the final build passes.
+```bash
+git grep -c '^theorem ' -- 'LeanMathPortfolio/*.lean'
+```
 
-CI success establishes compilation for the recorded revision; it does not establish independent authorship, personal review, or fidelity to an external task specification.
+The [task catalog](docs/TASKS.md) selects 28 task groups, some of which define objects or cover multiple declarations. It is not an exhaustive list of 81 separate tasks.
 
-[Workflow history](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/workflows/lean.yml)
+## Checks and limitations
+
+- The root module imports all five mathematical modules.
+- Source inspection found no proof-hole or custom axiom declarations in those files.
+- The workflow runs a conservative source-token check. It is not a complete transitive axiom audit; imported standard axioms and computation mechanisms require separate review.
+- Lean and Mathlib are specified as v4.35.0.
+- No committed `lake-manifest.json` is present at the reviewed main revision. Exact transitive dependency locking remains incomplete.
+- The finite probability model explicitly assumes a uniform distribution on the 36 ordered outcomes; counting does not establish that physical dice are fair.
+- The signed-area code defines an algebraic determinant. It does not independently derive Euclidean area axioms or encode angles and congruence.
+- The rubric and calibration examples are proposed review materials, not measured evaluator performance.
+
+## Before a release or submission
+
+1. Generate and commit the actual Lake dependency manifest in a build-capable environment; do not fabricate it.
+2. Run CI for the exact final revision and link the successful run.
+3. Complete personal mathematical review and an independent specification review.
+4. Freeze a release and record its commit and dependency versions.
+5. Describe known mathematics as known; review publication eligibility and disclose AI assistance.
