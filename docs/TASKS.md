@@ -1,6 +1,6 @@
-# Formalization benchmark and solved task catalog
+# Reference task collection and solved task catalog
 
-This project provides reference statements and proofs for a small mathematical-reasoning benchmark. The prompts below are *informal mathematical specifications*; the linked Lean files contain their explicit types, domains, and reference solutions.
+This project provides reference statements and proofs for a small educational mathematical-reasoning task collection. The prompts below are *informal mathematical specifications*; the linked Lean files contain their explicit types, domains, and reference solutions.
 
 **Scoring rule:** a generated answer is accepted only if it compiles against the same pinned toolchain and proves the intended claim without adding unapproved assumptions. A tactic sequence that compiles after accidentally changing the target does **not** count as a correct answer.
 
@@ -55,6 +55,11 @@ This project provides reference statements and proofs for a small mathematical-r
 | R03 | `ab=0` implies `a=0`. | `Audit.zero_product_left_only_false`, `zero_product_correct` |
 | R04 | `x²=y²` implies `x=y`. | `Audit.square_not_injective_on_reals`, `equal_squares_correct` |
 | R05 | A zero denominator can be cancelled. | `Audit.division_by_zero_cancellation_false`, `division_cancellation_correct` |
+| R06 | `x²=1` implies only `x=1`. | `Audit.square_one_positive_only_false`, `square_one_correct` |
+
+There are 28 task groups: 7 algebra, 5 affine, 5 geometry, 5 probability, and 6 proof-audit groups. Object-definition tasks and multi-declaration tasks are included. This is distinct from the 81 named theorem declarations in the source.
+
+For P01 and all probability tasks, uniform independent dice are a modeling assumption. For G01–G05, the formal object is signed doubled area, not unsigned Euclidean area. R02's nonnegativity condition is a sufficient repair, not a claim that it is necessary for each pair.
 
 ## Suggested experiment protocol for evaluating AI-generated proofs
 
@@ -64,5 +69,7 @@ This project provides reference statements and proofs for a small mathematical-r
 4. Compare a submitted theorem against the *specification*, not merely against a successful compiler run.
 5. Store a human-readable reason for every rejection with the smallest reproducible example.
 6. Re-run the same task with a second evaluator to assess rubric consistency.
+
+The reference solutions are public, so these tasks are not a held-out benchmark. Any future model experiment must disclose access to the repository, prompts, model/version, sampling settings, attempts and tool budget. No model scores or reviewer agreement have been measured here. See [calibration cases](CALIBRATION_CASES.md).
 
 For an honest portfolio demonstration, explain that the examples and reference solutions were initially generated with AI assistance and require personal code review and successful Lean compilation before submission as verified work.

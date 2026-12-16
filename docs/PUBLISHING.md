@@ -1,48 +1,41 @@
-# Publishing and applying with this portfolio
+# Applying with the portfolio and preparing a publication
 
-## 1. Verify the code
+## Current application evidence
 
-The repository is public, and GitHub Actions run #7 passed at commit `90e07d3` on 2026-11-28. The following steps are retained for reproducing the build locally or publishing a fresh copy.
+The public repository contains five modules and 81 named theorem declarations at main revision 247f48c. [Actions run #12](https://github.com/oyakogakushu-code/lean4-math-eval-portfolio/actions/runs/47353580773) passed for that exact revision on 2026-12-04 UTC. See the [verification record](../STATIC_REVIEW.md) for counts, branch distinctions and limitations.
 
-Install Lean's `elan`, extract the ZIP, and run:
+Use a permalink to the reviewed commit when citing delivered work. Do not cite review-branch material as already merged to main.
+
+## Application wording
+
+> My public AI-assisted Lean 4 portfolio contains 81 named theorem declarations across five modules covering elementary algebra, affine functions, coordinate geometry, finite probability and counterexample-based proof auditing. The recorded main revision passed a GitHub Actions build with Lean 4 and Mathlib v4.35.0. The portfolio includes a 28-group reference task catalog, an evaluation rubric and synthetic reviewer-calibration cases. I distinguish compilation evidence from specification review and independent authorship.
+
+Do not describe 81 declarations as 81 independent discoveries or experiments. Do not claim local builds, personal implementation, external review, professional Lean experience, measured model performance, or mathlib contributions without evidence.
+
+## Before a release
+
+1. Build the exact revision with the recovered, committed `lake-manifest.json`.
+2. Review theorem statements and intended tasks, including domains, sign conventions and model assumptions.
+3. Personally explain selected proofs and counterexamples; record the work actually done.
+4. Obtain an independent specification review.
+5. Freeze a release with commit, build link and dependency versions.
+
+With the committed manifest, reproduce with:
 
 ```bash
-lake update
 lake exe cache get
 lake build
+lake env lean research/StatementFidelity.lean
 ```
 
-Do not claim a verified build if errors remain. Solve errors, then commit the updated `lake-manifest.json`.
+Avoid updating dependencies unless an upgrade is intentional. Check CI for the exact revision being cited.
 
-## 2. Create a separate public GitHub repository (for a fresh copy)
+## Publication positioning
 
-Use a separate repository named `lean4-math-eval-portfolio`. Do **not** copy files into an unrelated application repository.
+Read the [technical-note draft](TECHNICAL_NOTE.md). Present the work as an AI-assisted educational formalization and mathematical-claim review artifact. The mathematics is known; no new theorem, world-first proof, peer-reviewed paper or empirical improvement is claimed.
 
-From the parent folder containing this project:
+Before an external submission, verify venue eligibility for this kind of artifact, check the literature and add appropriate citations, complete review, agree authorship and disclose AI assistance. Archive acceptance is not evidence of peer review or mathematical novelty.
 
-```bash
-cd lean4-math-eval-portfolio
-git init
-git add .
-git commit -m "Initial Lean 4 mathematical formalization portfolio"
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/lean4-math-eval-portfolio.git
-git push -u origin main
-```
+## Material for release
 
-Create the **empty** public repository on GitHub before `git push`. Replace `YOUR_GITHUB_USERNAME` with your actual login. If GitHub requires an authentication step, follow the GitHub CLI or credential manager instructions.
-
-The included `.github/workflows/lean.yml` triggers a CI build automatically. Inspect the Actions tab until the build is green; resolve any errors before advertising it as a machine-checked portfolio.
-
-## 3. Improve the evidence
-
-- Add a concise 2–3 minute README walkthrough of two sophisticated theorems you personally understand.
-- Create one new Lean theorem independently and explain your formalization choices.
-- Commit the build-tested `lake-manifest.json`, and tag a version.
-- If appropriate, contribute a small reviewed improvement to mathlib separately.
-
-## 4. Application description (use only when accurate)
-
-> I have explored Lean 4 as a personal interest. My public AI-assisted portfolio contains 77 theorem declarations covering algebra, affine functions, coordinate geometry, exact finite probability, and counterexample-driven proof auditing. The library passed GitHub Actions using Lean 4 and Mathlib v4.35.0. I distinguish automated compilation from mathematical specification review and independent authorship.
-
-Do not claim personal implementation, independent proof review, professional Lean experience, or a local build unless you have actually completed those activities. Explain your own contributions accurately during the interview.
+Use only explicitly selected project files. Review any proposed agent transcript before release. Do not attach unrelated conversations, students' information, recruitment material, credentials or private correspondence. No external submission is part of this repository update.

@@ -11,6 +11,14 @@ A model output should be evaluated on the claim it proves, not only its ability 
 | S3 — Mathematical coverage | Every branch, edge case, and requested answer is handled. | Missing roots, sign cases, boundary conditions, or omitted events. |
 | S4 — Reproducibility and communication | Imports, dependencies and run instructions are complete; the reasoning can be audited. | Missing dependencies, unclear build setup, or unsupported claims of successful verification. |
 
+## Decision rules
+
+For a true target, keep the requested declaration fixed and accept only when all four dimensions pass. Use **Unable to verify** when compilation or essential evidence has not been obtained; a missing build is not evidence that the proof is false. A confirmed mathematical or statement-fidelity defect warrants **Reject**. A reproducible setup or documentation issue may warrant **Needs repair**.
+
+For a deliberately false target, do not demand a proof of the false proposition. Grade the explicit refutation against the original target. A corrected theorem is a separate, labeled result; its successful proof does not turn the false target into a pass. Added hypotheses are acceptable only in that explicitly requested repair.
+
+A valid proof with an incorrect explanatory paragraph is not an accepted complete response: record the code result and the explanation defect separately. Distinguish imported standard logical axioms from new, unapproved assumptions; record the trusted environment rather than claiming all Lean proofs are axiom-free.
+
 ## Critical failures
 
 Any of the following defeats an otherwise attractive solution:
@@ -26,8 +34,10 @@ Any of the following defeats an otherwise attractive solution:
 | Code | Severity | Example | Required action |
 | --- | --- | --- | --- |
 | C | Critical | Proof target is changed or proof hole admitted | Reject the result |
-| M | Major | Missing root in a necessary case split; no proof compilation | Require substantive correction |
+| M | Major | Incorrect mathematical explanation or incomplete reproducibility instructions | Require substantive correction |
 | m | Minor | Inconsistent formatting or weak explanatory comment | Edit without changing the mathematics |
+
+Missing required roots changes the requested conclusion and is critical. An unexecuted compiler check is recorded as NOT RUN and blocks acceptance, without inventing a mathematical failure.
 
 ## Suggested review record
 
@@ -35,6 +45,9 @@ Any of the following defeats an otherwise attractive solution:
 Task ID: G03
 Formal statement fidelity: PASS / FAIL
 Kernel check: PASS / FAIL / NOT RUN
+Revision and CI evidence:
+Task kind: prove true target / refute false target / propose repair
+Trusted imports and axiom-review status:
 Mathematical coverage: PASS / FAIL
 Reproducibility: PASS / FAIL
 Severity: C / M / m / none
@@ -68,3 +81,7 @@ Correct repair: conclude `x=y ∨ x=-y`.
 ### Claim: sample 1000 simulated dice rolls to prove a probability theorem
 
 Reject as a proof even when the estimate is accurate. Use a finite sample space and exact counting, as in `FiniteProbability.lean`.
+
+## Calibration before an evaluation study
+
+Use the [eight worked calibration cases](CALIBRATION_CASES.md) to align decisions. They are synthetic examples constructed for this portfolio, not observed model outputs. Two independent raters should score a frozen candidate set before discussing disagreements. Report raw decisions, agreement method, adjudication, sample size and limitations before claiming consistency.

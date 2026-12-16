@@ -1,0 +1,1 @@
+case_id,task_family,task_kind,candidate_id,model_version,prompt_revision,tool_budget,raw_output_ref,reference_revision,toolchain,manifest_revision,build_exit_status,build_status,fixed_target_status,reviewer_a,reviewer_b,adjudicated_decision,drift_category,witness,review_notes

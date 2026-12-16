@@ -51,3 +51,5 @@ jobs:
           fi
       - name: Build all Lean modules
         run: lake build
+      - name: Check controlled statement-fidelity examples
+        run: lake env lean research/StatementFidelity.lean
